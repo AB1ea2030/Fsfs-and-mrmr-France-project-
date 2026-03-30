@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialogue: Étude & Discipline</title>
+    <style>
+        :root {
+            --dark-red: #4a0404;
+            --deep-violet: #2e0249;
+            --vivid-violet: #570a57;
+            --accent-red: #a91010;
+            --text-light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--dark-red), var(--deep-violet));
+            background-attachment: fixed;
+            color: var(--text-light);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #ff4d4d;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        #toggleBtn {
+            background: linear-gradient(45deg, var(--accent-red), var(--vivid-violet));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+        }
+
+        #toggleBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(169, 16, 16, 0.4);
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bubble {
+            padding: 15px 20px;
+            border-radius: 20px;
+            max-width: 80%;
+            line-height: 1.5;
+            position: relative;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Marc Style - Dark Red/Wine */
+        .marc {
+            background: linear-gradient(to right, #630606, #4a0404);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border-left: 4px solid #ff4d4d;
+        }
+
+        /* Thomas Style - Deep Violet */
+        .thomas {
+            background: linear-gradient(to right, #3d0363, #2e0249);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            border-right: 4px solid #a060ff;
+            text-align: left;
+        }
+
+        .name {
+            font-size: 0.8rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* RTL support for Arabic */
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .rtl .bubble {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔴 Conversation & Conseils 🟣</h1>
+    
+    <div class="controls">
+        <button id="toggleBtn" onclick="toggleLanguage()">Traduire en Arabe 🇸🇦</button>
+    </div>
+
+    <div class="chat-container" id="chat">
+        <div class="bubble marc">
+            <span class="name">Marc</span>
+            <span class="text" data-fr="Salut Thomas ! Je suis content de te voir enfin en classe. Ça fait presque une semaine que tu n'es pas venu, qu'est-ce qui se passe ?" 
+                               data-ar="أهلاً توماس! أنا سعيد برؤيتك أخيراً في القسم. لقد مر تقريباً أسبوع منذ آخر مرة جئت فيها، ماذا يحدث؟">
+                Salut Thomas ! Je suis content de te voir enfin en classe. Ça fait presque une semaine que tu n'es pas venu, qu'est-ce qui se passe ?
+            </span>
+        </div>
+
+        <div class="bubble thomas">
+            <span class="name">Thomas</span>
+            <span class="text" data-fr="Salut Marc. Oh, rien de spécial. Je n'avais juste pas la motivation de me lever. Et puis, je me disais qu'un cours de plus ou de moins ne changerait pas grand-chose." 
+                               data-ar="أهلاً مارك. أوه، لا شيء مميز. فقط لم تكن لدي الرغبة في النهوض. وقلت في نفسي إن غياب حصة إضافية لن يغير الكثير.">
+                Salut Marc. Oh, rien de spécial. Je n'avais juste pas la motivation de me lever. Et puis, je me disais qu'un cours de plus ou de moins ne changerait pas grand-chose.
+            </span>
+        </div>
+
+        <div class="bubble marc">
+            <span class="name">Marc</span>
+            <span class="text" data-fr="Écoute, je te dis ça en tant qu'ami : tu fais une grave erreur. Tes absences deviennent trop fréquentes, et les professeurs s'en aperçoivent." 
+                               data-ar="اسمع، أنا أقول لك هذا كصديق: أنت ترتكب خطأً فادحاً. غياباتك أصبحت متكررة جداً، والأساتذة بدأوا يلاحظون ذلك.">
+                Écoute, je te dis ça en tant qu'ami : tu fais une grave erreur. Tes absences deviennent trop fréquentes, et les professeurs s'en aperçoivent.
+            </span>
+        </div>
+
+        <div class="bubble thomas">
+            <span class="name">Thomas</span>
+            <span class="text" data-fr="Je sais, mais c'est difficile de rattraper le rythme. À chaque fois que je reviens, je me sens perdu." 
+                               data-ar="أعلم ذلك، لكن من الصعب استدراك الإيقاع الآن. في كل مرة أعود فيها، أشعر أنني ضائع.">
+                Je sais, mais c'est difficile de rattraper le rythme. À chaque fois que je reviens, je me sens perdu.
+            </span>
+        </div>
+
+        <div class="bubble marc">
+            <span class="name">Marc</span>
+            <span class="text" data-fr="Plus tu t'absentes, plus le fossé se creuse. Regarde tes notes, elles ont chuté de manière inquiétante." 
+                               data-ar="كلما تغيبت، زادت الفجوة. انظر إلى علاماتك، لقد تراجعت بشكل مقلق جداً.">
+                Plus tu t'absentes, plus le fossé se creuse. Regarde tes notes, elles ont chuté de manière inquiétante.
+            </span>
+        </div>
+
+        <div class="bubble thomas">
+            <span class="name">Thomas</span>
+            <span class="text" data-fr="C'est vrai... Je ne veux pas gâcher mon avenir. Je te promets de faire des efforts et d'être présent dès demain." 
+                               data-ar="هذا صحيح... لا أريد أن أضيع مستقبلي. أعدك بأنني سأبذل مجهوداً وسأكون حاضراً ابتداءً من غد.">
+                C'est vrai... Je ne veux pas gâcher mon avenir. Je te promets de faire des efforts et d'être présent dès demain.
+            </span>
+        </div>
+    </div>
+</div>
+
+<script>
+    let isFrench = true;
+
+    function toggleLanguage() {
+        const texts = document.querySelectorAll('.text');
+        const btn = document.getElementById('toggleBtn');
+        const chat = document.getElementById('chat');
+
+        isFrench = !isFrench;
+
+        texts.forEach(el => {
+            if (isFrench) {
+                el.innerText = el.getAttribute('data-fr');
+                chat.classList.remove('rtl');
+                btn.innerText = "Traduire en Arabe 🇸🇦";
+            } else {
+                el.innerText = el.getAttribute('data-ar');
+                chat.classList.add('rtl');
+                btn.innerText = "العودة للفرنسية 🇫🇷";
+            }
+        });
+    }
+</script>
+<footer>
+Made by: Hafsa and Marwa Elarbaoui
+  </footer>
+</body>
+</html>
+ 
